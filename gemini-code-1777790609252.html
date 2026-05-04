@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangla Graphics | Professional Design Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --dark-bg: #0f172a;
+        }
+        body { font-family: 'Hind Siliguri', 'Poppins', sans-serif; transition: 0.5s; }
+        .night-mode { background-color: var(--dark-bg); color: white; }
+        
+        /* Loading Screen */
+        #loader {
+            position: fixed; height: 100vh; width: 100%; background: #000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; color: white;
+        }
+        .glow-text { animation: glow 2s infinite alternate; }
+        @keyframes glow { from { opacity: 0.3; } to { opacity: 1; text-shadow: 0 0 20px var(--primary); } }
+
+        /* Scrolling Ticker */
+        .ticker-wrapper { background: #f1f1f1; color: #d9534f; padding: 10px 0; overflow: hidden; }
+        .night-mode .ticker-wrapper { background: #1e293b; }
+        .ticker-text { display: inline-block; white-space: nowrap; animation: scroll 20s linear infinite; font-weight: bold; }
+        @keyframes scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        .service-card:hover { transform: translateY(-10px); transition: 0.3s; box-shadow: 0 10px 30px rgba(0,210,255,0.3); }
+    </style>
+</head>
+<body class="light-mode">
+
+    <div id="loader">
+        <h1 class="text-4xl font-bold glow-text">Something big is coming...</h1>
+        <p class="mt-4 text-gray-400">Bangla Graphics is preparing your vision.</p>
+    </div>
+
+    <div class="ticker-wrapper border-b">
+        <div class="ticker-text">
+            ⚠️ NOTICE: 30% advance payment is required before work begins. | ৩০% অগ্রিম পেমেন্ট কাজ শুরু করার আগে প্রদান করতে হবে।
+        </div>
+    </div>
+
+    <nav class="p-5 flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-50 night-mode:bg-slate-900 shadow-sm">
+        <img src="https://www.image2url.com/r2/default/images/1777789492779-ebcf5f7a-624f-4fe7-b206-d2360a28a681.png" alt="Logo" class="h-12">
+        <div class="space-x-4 flex items-center">
+            <button onclick="toggleLang()" id="langBtn" class="bg-blue-600 text-white px-4 py-1 rounded-full text-sm">BN/EN</button>
+            <button onclick="toggleNight()" class="text-xl"><i class="fas fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <header class="py-20 px-10 text-center">
+        <h2 id="heroTitle" class="text-5xl font-extrabold mb-6">Exceptional Graphics from A to Z</h2>
+        <p id="heroSub" class="text-xl text-gray-500 max-w-2xl mx-auto">We don't just design; we create identities. From logos to complete brand guidelines.</p>
+        <div class="mt-10">
+            <a href="https://saad-star123.github.io/gfx/" target="_blank" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700">View Portfolio</a>
+        </div>
+    </header>
+
+    <section class="p-10 bg-gray-50 night-mode:bg-slate-800">
+        <h3 class="text-3xl text-center font-bold mb-10">Our Working Process</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="service-card p-6 bg-white rounded-xl shadow-md night-mode:bg-slate-700">
+                <i class="fas fa-lightbulb text-4xl text-yellow-400 mb-4"></i>
+                <h4 class="text-xl font-bold">1. Concept</h4>
+                <p>We listen to your ideas and research your market to create a unique concept.</p>
+            </div>
+            <div class="service-card p-6 bg-white rounded-xl shadow-md night-mode:bg-slate-700">
+                <i class="fas fa-pen-nib text-4xl text-blue-500 mb-4"></i>
+                <h4 class="text-xl font-bold">2. Design</h4>
+                <p>Using industry-leading tools, we craft your visuals with pixel-perfect precision.</p>
+            </div>
+            <div class="service-card p-6 bg-white rounded-xl shadow-md night-mode:bg-slate-700">
+                <i class="fas fa-check-circle text-4xl text-green-500 mb-4"></i>
+                <h4 class="text-xl font-bold">3. Delivery</h4>
+                <p>Once you are 100% satisfied, we deliver the high-resolution source files.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 text-center">
+        <h3 class="text-2xl font-bold mb-4">Easy Payment</h3>
+        <div class="flex flex-col items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Bkash_logo.png/1200px-Bkash_logo.png" class="h-16 mb-4" alt="bKash">
+            <p class="text-xl font-mono">bKash: <span class="font-bold">017179727508</span></p>
+        </div>
+    </section>
+
+    <section class="p-10 bg-red-50 text-red-800 text-center">
+        <p class="max-w-3xl mx-auto italic">
+            "Notice: Fraudulent activities or scam attempts will not be tolerated. We maintain strict records, and any such action will result in immediate legal measures via a General Diary (GD) with the <strong>Bangladesh Police</strong>."
+        </p>
+    </section>
+
+    <footer class="p-10 bg-slate-900 text-white text-center">
+        <p class="mb-4">Owner: <span class="font-bold text-blue-400">Sad Muhammad Obaidullah</span></p>
+        <div class="flex justify-center space-x-6 mb-6">
+            <a href="https://www.facebook.com/profile.php?id=61560216376718" class="text-2xl"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/8801717927508" class="text-2xl"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="text-sm text-gray-400">© 2024 Bangla Graphics. All rights reserved.</p>
+        <p class="mt-2 text-xs text-yellow-500">Contact Note: Please do not call or message on Facebook/WhatsApp directly. Message through the site or wait for our reply.</p>
+    </footer>
+
+    <script>
+        // Audio Effects
+        const clickSound = new Audio('https://www.soundjay.com/buttons/button-16.mp3');
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => clickSound.play());
+        });
+
+        // Night Mode
+        function toggleNight() {
+            document.body.classList.toggle('night-mode');
+        }
+
+        // Language Toggle
+        let isBengali = false;
+        function toggleLang() {
+            isBengali = !isBengali;
+            document.getElementById('heroTitle').innerText = isBengali ? "গ্রাফিক্স ডিজাইন A to Z" : "Exceptional Graphics from A to Z";
+            document.getElementById('heroSub').innerText = isBengali ? "আমরা শুধু ডিজাইন করি না, আমরা ব্র্যান্ড তৈরি করি।" : "We don't just design; we create identities.";
+        }
+
+        // Loader Removal
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+        }, 3000);
+    </script>
+</body>
+</html>
